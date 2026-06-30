@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSC CRM Annanagar</title>
+<style>
+:root{
+  --navy:#131a4a;
+  --navy-2:#1b2363;
+  --navy-3:#0d1238;
+  --gold:#ffc107;
+  --gold-2:#ffd54a;
+  --bg:#f3f5fb;
+  --card:#ffffff;
+  --line:#e6e8f2;
+  --text:#1d2240;
+  --muted:#6b7090;
+  --red:#d8473f;
+  --green:#1f9d55;
+  --orange:#e08a1e;
+  --blue:#2f5fd6;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  width:1366px;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+img,svg{display:block}
+
+/* ===================== LOGIN ===================== */
+#loginScreen{
+  width:1366px;min-height:100vh;
+  background:radial-gradient(circle at 20% 20%, #1b2363 0%, #0d1238 60%, #090b27 100%);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;
+}
+#loginScreen::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    linear-gradient(rgba(255,193,7,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,193,7,0.04) 1px, transparent 1px);
+  background-size:40px 40px;
+}
+.login-card{
+  position:relative;z-index:2;
+  width:420px;
+  background:var(--card);
+  border-radius:14px;
+  padding:42px 40px 36px;
+  box-shadow:0 30px 70px rgba(0,0,0,0.45);
+  text-align:center;
+}
+.brand-logo{
+  display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:8px;
+}
+.brand-mark{
+  width:64px;height:64px;border-radius:16px;
+  background:linear-gradient(145deg,var(--navy),var(--navy-2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 18px rgba(19,26,74,0.35);
+}
+.brand-mark span{
+  font-size:26px;font-weight:800;color:var(--gold);letter-spacing:1px;
+}
+.brand-logo h1{
+  font-size:21px;color:var(--navy);letter-spacing:.5px;font-weight:800;
+}
+.brand-logo p{
+  font-size:12px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:-4px;
+}
+.login-divider{
+  height:1px;background:var(--line);margin:22px 0 24px;
+}
+.field{
+  text-align:left;margin-bottom:16px;
+}
+.field label{
+  display:block;font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:6px;
+}
+.field input{
+  width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:8px;
+  font-size:14px;color:var(--text);outline:none;background:#fbfbfe;
+}
+.field input:focus{border-color:var(--gold);background:#fff;}
+.btn-login{
+  width:100%;padding:12px;margin-top:6px;
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));
+  color:var(--gold);font-weight:700;font-size:15px;letter-spacing:.5px;
+  border:none;border-radius:8px;cursor:pointer;
+}
+.btn-login:hover{background:linear-gradient(135deg,var(--navy-2),var(--navy));}
+.login-hint{
+  margin-top:16px;font-size:11.5px;color:var(--muted);
+}
+.login-error{
+  color:var(--red);font-size:12.5px;margin-top:10px;display:none;font-weight:600;
+}
+
+/* ===================== APP SHELL ===================== */
+#app{display:none;width:1366px;min-height:100vh;background:var(--bg);}
+.app-wrap{display:flex;width:1366px;min-height:100vh;}
+.main-area{flex:1;min-width:0;padding:26px 32px 60px;}
+
+/* top header inside main */
+.page-header{
+  display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;
+}
+.page-header h2{font-size:22px;color:var(--navy);font-weight:800;}
+.page-header .crumbs{font-size:12.5px;color:var(--muted);margin-top:3px;}
+.user-chip{
+  display:flex;align-items:center;gap:10px;background:var(--card);
+  border:1px solid var(--line);padding:8px 14px 8px 8px;border-radius:30px;
+}
+.user-chip .avatar{
+  width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;
+}
+.user-chip .uname{font-size:13px;font-weight:700;color:var(--navy);}
+.user-chip .urole{font-size:11px;color:var(--muted);}
+
+/* ===================== RIGHT SIDE NAVBAR ===================== */
+.sidenav{
+  width:208px;flex-shrink:0;background:linear-gradient(180deg,var(--navy),var(--navy-3));
+  display:flex;flex-direction:column;padding:24px 0 18px;
+  position:sticky;top:0;height:100vh;
+}
+.sidenav-logo{
+  display:flex;align-items:center;gap:10px;padding:0 20px 22px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:14px;
+}
+.sidenav-logo .mark{
+  width:36px;height:36px;border-radius:9px;background:rgba(255,193,7,0.12);
+  display:flex;align-items:center;justify-content:center;color:var(--gold);font-weight:800;font-size:15px;
+}
+.sidenav-logo div b{color:var(--gold);font-size:15px;display:block;letter-spacing:.5px;}
+.sidenav-logo div span{color:#aab0d9;font-size:10px;}
+.nav-section-label{
+  font-size:10px;color:#7d84b8;text-transform:uppercase;letter-spacing:1.2px;padding:6px 20px;margin-top:6px;
+}
+.nav-item{
+  display:flex;align-items:center;gap:12px;padding:11px 20px;cursor:pointer;
+  color:#cdd1ee;font-size:13.5px;font-weight:600;position:relative;
+}
+.nav-item .ic{width:18px;text-align:center;font-size:15px;}
+.nav-item:hover{background:rgba(255,255,255,0.05);color:#fff;}
+.nav-item.active{background:rgba(255,193,7,0.12);color:var(--gold);}
+.nav-item.active::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);
+}
+.submenu{display:none;flex-direction:column;background:rgba(0,0,0,0.18);}
+.submenu.open{display:flex;}
+.submenu .nav-subitem{
+  padding:9px 20px 9px 50px;font-size:12.5px;color:#aab0d9;cursor:pointer;font-weight:500;
+}
+.submenu .nav-subitem:hover{color:#fff;background:rgba(255,255,255,0.04);}
+.submenu .nav-subitem.active{color:var(--gold);font-weight:700;}
+.sidenav-spacer{flex:1;}
+.logout-item{
+  margin:10px 16px 0;padding:11px 14px;border-radius:8px;background:rgba(216,71,63,0.14);
+  color:#ff8b84;font-weight:700;font-size:13px;text-align:center;cursor:pointer;letter-spacing:.3px;
+}
+.logout-item:hover{background:rgba(216,71,63,0.26);}
+
+/* ===================== GENERIC CARDS / GRID ===================== */
+.grid{display:grid;gap:18px;}
+.grid-4{grid-template-columns:repeat(4,1fr);}
+.grid-3{grid-template-columns:repeat(3,1fr);}
+.grid-2{grid-template-columns:repeat(2,1fr);}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;
+}
+.card h3{font-size:15px;color:var(--navy);font-weight:800;margin-bottom:14px;}
+.stat-card{display:flex;flex-direction:column;gap:8px;}
+.stat-card .label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px;}
+.stat-card .value{font-size:28px;font-weight:800;color:var(--navy);}
+.stat-card .delta{font-size:11.5px;font-weight:700;}
+.delta.up{color:var(--green);} .delta.down{color:var(--red);}
+.stat-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:4px;}
+
+.section-title{font-size:17px;font-weight:800;color:var(--navy);margin:30px 0 14px;}
+.section-title:first-child{margin-top:0;}
+
+table{width:100%;border-collapse:collapse;}
+thead th{
+  text-align:left;font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;
+  border-bottom:2px solid var(--line);padding:10px 12px;
+}
+tbody td{padding:13px 12px;font-size:13px;border-bottom:1px solid var(--line);color:var(--text);}
+tbody tr:hover{background:#fafbff;}
+.badge{padding:4px 11px;border-radius:20px;font-size:11px;font-weight:700;display:inline-block;}
+.badge.green{background:#e4f7ea;color:var(--green);}
+.badge.red{background:#fbe9e8;color:var(--red);}
+.badge.orange{background:#fdf1de;color:var(--orange);}
+.badge.blue{background:#e8edfc;color:var(--blue);}
+.badge.gray{background:#eef0f6;color:var(--muted);}
+
+.btn{
+  border:none;border-radius:7px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;letter-spacing:.2px;
+}
+.btn-navy{background:var(--navy);color:var(--gold);}
+.btn-navy:hover{background:var(--navy-2);}
+.btn-gold{background:var(--gold);color:var(--navy);}
+.btn-gold:hover{background:var(--gold-2);}
+.btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--navy);}
+.btn-outline:hover{border-color:var(--navy);}
+.btn-line{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;}
+
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px;align-items:center;}
+.toolbar input, .toolbar select{
+  padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;color:var(--text);min-width:160px;background:#fff;
+}
+.toolbar input:focus, .toolbar select:focus{outline:none;border-color:var(--gold);}
+
+.tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:2px solid var(--line);}
+.tab{padding:11px 18px;font-size:13.5px;font-weight:700;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;}
+.tab.active{color:var(--navy);border-color:var(--gold);}
+
+.view{display:none;}
+.view.active{display:block;}
+
+.role-banner{
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));border-radius:14px;
+  padding:22px 26px;color:#fff;display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;
+}
+.role-banner .left b{font-size:19px;color:var(--gold);}
+.role-banner .left p{font-size:12.5px;color:#c4c8ec;margin-top:4px;}
+.role-pill{background:rgba(255,193,7,0.16);color:var(--gold);padding:8px 18px;border-radius:30px;font-weight:800;font-size:13px;letter-spacing:.4px;}
+
+.pipeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.pcol{background:#f6f7fc;border-radius:10px;padding:14px;min-height:200px;}
+.pcol h4{font-size:12.5px;font-weight:800;color:var(--navy);margin-bottom:12px;text-transform:uppercase;letter-spacing:.4px;display:flex;justify-content:space-between;}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:8px;padding:11px 12px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+.pcard b{font-size:13px;color:var(--text);display:block;margin-bottom:4px;}
+.pcard span{font-size:11px;color:var(--muted);}
+
+.profile-card{display:flex;gap:18px;align-items:center;}
+.profile-photo{width:64px;height:64px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;}
+
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px;}
+.formgrid .field input, .formgrid .field select, .formgrid .field textarea{
+  width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:13px;background:#fbfbfe;
+}
+.formgrid .field.full{grid-column:1/3;}
+
+.empty-note{font-size:12.5px;color:var(--muted);background:#f6f7fc;border:1px dashed var(--line);border-radius:8px;padding:14px;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<!-- ===================== LOGIN SCREEN ===================== -->
+<div id="loginScreen">
+  <div class="login-card">
+    <div class="brand-logo">
+      <div class="brand-mark"><span>CSC</span></div>
+      <h1>CSC Computer Center</h1>
+      <p>Annanagar Branch · CRM Access</p>
+    </div>
+    <div class="login-divider"></div>
+    <form id="loginForm" onsubmit="return handleLogin(event)">
+      <div class="field">
+        <label>Name</label>
+        <input type="text" id="loginName" placeholder="Enter your full name" required>
+      </div>
+      <div class="field">
+        <label>Employee ID</label>
+        <input type="text" id="loginEmpId" placeholder="e.g. ADM001 / STF014 / FND01" required>
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" required>
+      </div>
+      <button type="submit" class="btn-login">Login</button>
+      <div class="login-error" id="loginError">Please fill all fields to continue.</div>
+    </form>
+    <div class="login-hint">Tip: IDs starting with ADM/FND/MGR/HR/STF/REP route to different roles.</div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app">
+<div class="app-wrap">
+
+  <div class="main-area">
+
+    <div class="page-header">
+      <div>
+        <h2 id="pageTitle">CSC CRM Annanagar</h2>
+        <div class="crumbs" id="pageCrumb">Dashboard</div>
+      </div>
+      <div class="user-chip">
+        <div class="avatar" id="chipAvatar">--</div>
+        <div>
+          <div class="uname" id="chipName">--</div>
+          <div class="urole" id="chipRole">--</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD VIEW ============ -->
+    <div class="view active" id="view-dashboard">
+      <div class="role-banner">
+        <div class="left">
+          <b id="roleHeadline">Role Analysis</b>
+          <p id="roleSub">Detecting access level from Employee ID…</p>
+        </div>
+        <div class="role-pill" id="rolePill">--</div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:8px;">
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#e8edfc;color:var(--blue);">📋</div>
+          <div class="label">Total Leads</div>
+          <div class="value">186</div>
+          <div class="delta up">▲ 12 this week</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#fdf1de;color:var(--orange);">🎓</div>
+          <div class="label">Active Students</div>
+          <div class="value">142</div>
+          <div class="delta up">▲ 6 new admissions</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#e4f7ea;color:var(--green);">🧑‍💼</div>
+          <div class="label">Staff On Roll</div>
+          <div class="value">18</div>
+          <div class="delta up">▲ 2 joined June</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon" style="background:#fbe9e8;color:var(--red);">⚠️</div>
+          <div class="label">Low Attendance Alerts</div>
+          <div class="value">4</div>
+          <div class="delta down">▼ needs action</div>
+        </div>
+      </div>
+
+      <!-- Staff Dashboard section (visible for staff-tier roles) -->
+      <div id="staffDashboardSection" style="display:none;">
+        <div class="section-title">Staff Dashboard</div>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Today's Schedule</h3>
+            <table>
+              <tbody>
+                <tr><td>09:30 AM</td><td>Python Fullstack — Batch June 2026</td><td><span class="badge blue">Class</span></td></tr>
+                <tr><td>12:00 PM</td><td>Lead follow-up calls (6)</td><td><span class="badge orange">Pending</span></td></tr>
+                <tr><td>03:00 PM</td><td>AWS June2 Batch — Attendance</td><td><span class="badge green">Marked</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>My Leave Balance</h3>
+            <p style="font-size:13px;color:var(--muted);margin-bottom:10px;">Sick 12 · Casual 10 · Emergency 3</p>
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-navy">Apply Leave</button>
+              <button class="btn btn-outline">View History</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>My Performance</h3>
+            <div class="stat-card">
+              <div class="label">Attendance Marked On Time</div>
+              <div class="value" style="font-size:22px;">96%</div>
+              <div class="delta up">▲ Above branch average</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-title">Recent Activity</div>
+      <div class="card">
+        <table>
+          <thead><tr><th>Time</th><th>Activity</th><th>By</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>10:42 AM</td><td>New lead captured — Arjun K (AWS enquiry)</td><td>Senthil</td><td><span class="badge green">Added</span></td></tr>
+            <tr><td>10:15 AM</td><td>Fee payment recorded — Caleb Joseph (Java)</td><td>Swetha G</td><td><span class="badge blue">Paid</span></td></tr>
+            <tr><td>09:50 AM</td><td>Attendance marked — AWS June2 Batch</td><td>Swetha G</td><td><span class="badge green">Present 1 / Late 1</span></td></tr>
+            <tr><td>09:20 AM</td><td>Low attendance alert triggered — Priya Sharma (43.8%)</td><td>System</td><td><span class="badge red">Critical</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ============ LEADS VIEW ============ -->
+    <div class="view" id="view-leads">
+      <div class="tabs">
+        <div class="tab active" data-leadtab="capture" onclick="switchTab(this,'leadtab')">Leads Capture</div>
+        <div class="tab" data-leadtab="pipeline" onclick="switchTab(this,'leadtab')">Pipeline View</div>
+        <div class="tab" data-leadtab="calls" onclick="switchTab(this,'leadtab')">Call Logs</div>
+        <div class="tab" data-leadtab="followup" onclick="switchTab(this,'leadtab')">Follow-ups</div>
+        <div class="tab" data-leadtab="reports" onclick="switchTab(this,'leadtab')">Conversion Reports</div>
+      </div>
+
+      <div class="leadtab-pane" data-leadtab="capture">
+        <div class="card">
+          <h3>Capture New Lead</h3>
+          <div class="formgrid">
+            <div class="field"><label>Full Name</label><input placeholder="Enter lead name"></div>
+            <div class="field"><label>Phone Number</label><input placeholder="10-digit mobile number"></div>
+            <div class="field"><label>Email</label><input placeholder="Enter email"></div>
+            <div class="field"><label>Course Interested</label>
+              <select><option>Python Fullstack</option><option>AWS</option><option>Java</option><option>Digital Marketing</option></select>
+            </div>
+            <div class="field"><label>Source</label>
+              <select><option>Walk-in</option><option>Phone Enquiry</option><option>Website</option><option>Referral</option><option>Social Media</option></select>
+            </div>
+            <div class="field"><label>Assigned To</label>
+              <select><option>Senthil</option><option>Swetha G</option><option>Nila A</option><option>Manjula M</option></select>
+            </div>
+            <div class="field full"><label>Notes</label><textarea rows="3" placeholder="Lead requirements / remarks"></textarea></div>
+          </div>
+          <div class="btn-line" style="margin-top:18px;">
+            <button class="btn btn-navy">Save Lead</button>
+            <button class="btn btn-outline">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="leadtab-pane" data-leadtab="pipeline" style="display:none;">
+        <div class="card">
+          <h3>Sales Pipeline</h3>
+          <div class="pipeline">
+            <div class="pcol"><h4>New <span>5</span></h4>
+              <div class="pcard"><b>Arjun K</b><span>AWS · Walk-in · Today</span></div>
+              <div class="pcard"><b>Divya R</b><span>Java · Website · Today</span></div>
+              <div class="pcard"><b>Mohammed I</b><span>Python Fullstack · Referral</span></div>
+            </div>
+            <div class="pcol"><h4>Contacted <span>4</span></h4>
+              <div class="pcard"><b>Sneha P</b><span>Digital Marketing · Call done</span></div>
+              <div class="pcard"><b>Karthik S</b><span>AWS · Follow-up set</span></div>
+            </div>
+            <div class="pcol"><h4>Demo Scheduled <span>3</span></h4>
+              <div class="pcard"><b>Ramesh V</b><span>Python Fullstack · Demo Fri</span></div>
+              <div class="pcard"><b>Ishita N</b><span>Java · Demo Sat</span></div>
+            </div>
+            <div class="pcol"><h4>Converted <span>2</span></h4>
+              <div class="pcard"><b>Caleb Joseph</b><span>Java · Admitted STU10</span></div>
+              <div class="pcard"><b>karthiga v</b><span>AWS · Admitted STU7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="leadtab-pane" data-leadtab="calls" style="display:none;">
+        <div class="card">
+          <h3>Call Logs</h3>
+          <table>
+            <thead><tr><th>Date</th><th>Lead</th><th>Phone</th><th>Outcome</th><th>Duration</th><th>Handled By</th></tr></thead>
+            <tbody>
+              <tr><td>Jun 28</td><td>Arjun K</td><td>98765xxxxx</td><td><span class="badge green">Interested</span></td><td>4m 12s</td><td>Senthil</td></tr>
+              <tr><td>Jun 28</td><td>Divya R</td><td>91234xxxxx</td><td><span class="badge orange">Call back later</span></td><td>1m 40s</td><td>Swetha G</td></tr>
+              <tr><td>Jun 27</td><td>Mohammed I</td><td>99887xxxxx</td><td><span class="badge red">Not interested</span></td><td>2m 02s</td><td>Nila A</td></tr>
+              <tr><td>Jun 27</td><td>Sneha P</td><td>90011xxxxx</td><td><span class="badge green">Interested</span></td><td>5m 50s</td><td>Manjula M</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="leadtab-pane" data-leadtab="followup" style="display:none;">
+        <div class="card">
+          <h3>Upcoming Follow-ups</h3>
+          <table>
+            <thead><tr><th>Lead</th><th>Course</th><th>Follow-up Date</th><th>Priority</th><th>Owner</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Karthik S</td><td>AWS</td><td>Jul 1, 2026</td><td><span class="badge orange">Medium</span></td><td>Senthil</td><td><button class="btn btn-outline">Mark Done</button></td></tr>
+              <tr><td>Ramesh V</td><td>Python Fullstack</td><td>Jul 3, 2026</td><td><span class="badge red">High</span></td><td>Swetha G</td><td><button class="btn btn-outline">Mark Done</button></td></tr>
+              <tr><td>Ishita N</td><td>Java</td><td>Jul 4, 2026</td><td><span class="badge gray">Low</span></td><td>Nila A</td><td><button class="btn btn-outline">Mark Done</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="leadtab-pane" data-leadtab="reports" style="display:none;">
+        <div class="grid grid-3">
+          <div class="card stat-card"><div class="label">Total Leads (Jun)</div><div class="value">62</div><div class="delta up">▲ 18% vs May</div></div>
+          <div class="card stat-card"><div class="label">Converted</div><div class="value">14</div><div class="delta up">22.5% conversion</div></div>
+          <div class="card stat-card"><div class="label">Lost</div><div class="value">9</div><div class="delta down">14.5% drop-off</div></div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3>Conversion by Source</h3>
+          <table>
+            <thead><tr><th>Source</th><th>Leads</th><th>Converted</th><th>Rate</th></tr></thead>
+            <tbody>
+              <tr><td>Walk-in</td><td>21</td><td>7</td><td>33.3%</td></tr>
+              <tr><td>Website</td><td>18</td><td>4</td><td>22.2%</td></tr>
+              <tr><td>Referral</td><td>12</td><td>3</td><td>25.0%</td></tr>
+              <tr><td>Social Media</td><td>11</td><td>0</td><td>0.0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STAFF VIEW ============ -->
+    <div class="view" id="view-staff">
+      <div class="toolbar">
+        <input placeholder="Search staff by name or ID">
+        <select><option>All Departments</option><option>Trainers</option><option>Admissions</option><option>HR</option><option>Management</option></select>
+        <button class="btn btn-navy">+ Add Staff</button>
+      </div>
+      <div class="card" style="margin-bottom:20px;">
+        <h3>Staff Directory</h3>
+        <table>
+          <thead><tr><th>Staff</th><th>Employee ID</th><th>Role</th><th>Department</th><th>Phone</th><th>Status</th><th>Profile</th></tr></thead>
+          <tbody>
+            <tr><td>Senthil Pandi</td><td>FND01</td><td>Founder</td><td>Management</td><td>98xxx11001</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Senthil Pandi','FND01','Founder');return false;">View</a></td></tr>
+            <tr><td>Shobana V</td><td>REP02</td><td>Reporting Person</td><td>Admissions</td><td>98xxx11002</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Shobana V','REP02','Reporting Person');return false;">View</a></td></tr>
+            <tr><td>Shobs V</td><td>HR03</td><td>HR</td><td>HR</td><td>98xxx11003</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Shobs V','HR03','HR');return false;">View</a></td></tr>
+            <tr><td>Swetha G</td><td>STF14</td><td>Staff / Trainer</td><td>Trainers</td><td>98xxx11004</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Swetha G','STF14','Staff / Trainer');return false;">View</a></td></tr>
+            <tr><td>Nila A</td><td>HR05</td><td>HR</td><td>HR</td><td>98xxx11005</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Nila A','HR05','HR');return false;">View</a></td></tr>
+            <tr><td>Manjula M</td><td>REP06</td><td>Reporting Person</td><td>Admissions</td><td>98xxx11006</td><td><span class="badge orange">On Leave</span></td><td><a href="#" onclick="openProfile('Manjula M','REP06','Reporting Person');return false;">View</a></td></tr>
+            <tr><td>Ashika A</td><td>STF07</td><td>Staff / Trainer</td><td>Trainers</td><td>98xxx11007</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Ashika A','STF07','Staff / Trainer');return false;">View</a></td></tr>
+            <tr><td>Dhanu Sha</td><td>STF08</td><td>Staff / Trainer</td><td>Trainers</td><td>98xxx11008</td><td><span class="badge green">Active</span></td><td><a href="#" onclick="openProfile('Dhanu Sha','STF08','Staff / Trainer');return false;">View</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card" id="staffProfileCard">
+        <h3>Staff Profile</h3>
+        <div class="profile-card">
+          <div class="profile-photo" id="profPhoto">SP</div>
+          <div>
+            <div style="font-size:17px;font-weight:800;color:var(--navy);" id="profName">Senthil Pandi</div>
+            <div style="font-size:13px;color:var(--muted);" id="profMeta">FND01 · Founder · Management</div>
+          </div>
+        </div>
+        <div class="formgrid" style="margin-top:20px;">
+          <div class="field"><label>Email</label><input value="senthil.pandi@csccc.in" readonly></div>
+          <div class="field"><label>Phone</label><input value="98xxx11001" readonly></div>
+          <div class="field"><label>Joined On</label><input value="04 Jan 2022" readonly></div>
+          <div class="field"><label>Reporting To</label><input value="—" readonly></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ STUDENT VIEW ============ -->
+    <div class="view" id="view-student">
+      <div class="tabs" style="flex-wrap:wrap;">
+        <div class="tab active" data-stutab="home" onclick="switchTab(this,'stutab')">Home Page</div>
+        <div class="tab" data-stutab="register" onclick="switchTab(this,'stutab')">Register Student</div>
+        <div class="tab" data-stutab="fees" onclick="switchTab(this,'stutab')">Fees Management</div>
+        <div class="tab" data-stutab="list" onclick="switchTab(this,'stutab')">Student List</div>
+        <div class="tab" data-stutab="search" onclick="switchTab(this,'stutab')">Search and Filter</div>
+        <div class="tab" data-stutab="sdash" onclick="switchTab(this,'stutab')">Dashboard</div>
+        <div class="tab" data-stutab="batches" onclick="switchTab(this,'stutab')">Batches</div>
+        <div class="tab" data-stutab="atth" onclick="switchTab(this,'stutab')">Attendance History</div>
+        <div class="tab" data-stutab="absent" onclick="switchTab(this,'stutab')">Absence Tracker</div>
+        <div class="tab" data-stutab="low" onclick="switchTab(this,'stutab')">Low Attendance Report</div>
+      </div>
+
+      <!-- Home Page -->
+      <div class="stutab-pane" data-stutab="home">
+        <div class="grid grid-4">
+          <div class="card stat-card"><div class="label">Total Students</div><div class="value">142</div></div>
+          <div class="card stat-card"><div class="label">Active Batches</div><div class="value">9</div></div>
+          <div class="card stat-card"><div class="label">Fees Pending</div><div class="value">37</div></div>
+          <div class="card stat-card"><div class="label">Avg. Attendance</div><div class="value">88.4%</div></div>
+        </div>
+        <div class="card" style="margin-top:20px;">
+          <h3>Quick Actions</h3>
+          <div class="btn-line">
+            <button class="btn btn-navy" onclick="document.querySelector('[data-stutab=register]').click()">+ Register Student</button>
+            <button class="btn btn-outline" onclick="document.querySelector('[data-stutab=list]').click()">View Student List</button>
+            <button class="btn btn-outline" onclick="document.querySelector('[data-stutab=low]').click()">Low Attendance Alerts</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Register Student -->
+      <div class="stutab-pane" data-stutab="register" style="display:none;">
+        <div class="card">
+          <h3>👤 Personal Information</h3>
+          <div class="formgrid">
+            <div class="field"><label>First Name</label><input placeholder="Enter first name"></div>
+            <div class="field"><label>Last Name</label><input placeholder="Enter last name"></div>
+            <div class="field"><label>Email</label><input placeholder="Enter email"></div>
+            <div class="field"><label>Phone</label><input placeholder="Enter phone number"></div>
+            <div class="field"><label>Date of Birth</label><input placeholder="dd-mm-yyyy"></div>
+            <div class="field"><label>Gender</label><select><option>Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+            <div class="field"><label>Guardian Name</label><input placeholder="Enter guardian name"></div>
+            <div class="field"><label>Guardian Phone</label><input placeholder="Enter guardian phone"></div>
+            <div class="field full"><label>Address</label><textarea rows="2" placeholder="Enter address"></textarea></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3>📄 Course Enrollment</h3>
+          <div class="formgrid">
+            <div class="field"><label>Course</label><select><option>Select Course</option><option>Python Fullstack</option><option>AWS</option><option>Java</option><option>Digital Marketing</option></select></div>
+            <div class="field"><label>Batch</label><select><option>----------</option></select></div>
+            <div class="field"><label>Duration</label><input placeholder="Duration"></div>
+            <div class="field"><label>Admission Date</label><input placeholder="dd-mm-yyyy"></div>
+            <div class="field"><label>Course Fee</label><input placeholder="Enter total fee"></div>
+          </div>
+          <div class="btn-line" style="margin-top:18px;">
+            <button class="btn btn-navy">Register Student</button>
+            <button class="btn btn-outline">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fees Management -->
+      <div class="stutab-pane" data-stutab="fees" style="display:none;">
+        <div class="grid grid-3">
+          <div class="card stat-card"><div class="label">Total Collected</div><div class="value">₹8.4L</div></div>
+          <div class="card stat-card"><div class="label">Pending Amount</div><div class="value">₹2.1L</div></div>
+          <div class="card stat-card"><div class="label">Partial Payments</div><div class="value">9</div></div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3>Fee Records</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Total Fee</th><th>Paid</th><th>Balance</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Caleb Joseph</td><td>Java</td><td>₹45,000</td><td>₹45,000</td><td>₹0</td><td><span class="badge green">Paid</span></td></tr>
+              <tr><td>Subashini N</td><td>Python Fullstack</td><td>₹52,000</td><td>₹30,000</td><td>₹22,000</td><td><span class="badge orange">Partial</span></td></tr>
+              <tr><td>karthiga v</td><td>AWS</td><td>₹38,000</td><td>₹0</td><td>₹38,000</td><td><span class="badge red">Pending</span></td></tr>
+              <tr><td>shobs v</td><td>AWS</td><td>₹38,000</td><td>₹0</td><td>₹38,000</td><td><span class="badge red">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Student List -->
+      <div class="stutab-pane" data-stutab="list" style="display:none;">
+        <div class="toolbar">
+          <input placeholder="Search name">
+          <input placeholder="Search ID">
+          <select><option>All Course</option><option>Python Fullstack</option><option>AWS</option><option>Java</option></select>
+          <select><option>All Batch</option></select>
+          <button class="btn btn-outline">Reset</button>
+          <button class="btn btn-navy">Search</button>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;">Total Students: 8</h3>
+            <button class="btn btn-navy">+ Add new Student</button>
+          </div>
+          <table>
+            <thead><tr><th>Student</th><th>ID</th><th>Course</th><th>Batch</th><th>Phone</th><th>Fee Status</th><th>Admission</th><th>Joined</th></tr></thead>
+            <tbody>
+              <tr><td>Caleb Joseph</td><td>STU10</td><td>Java</td><td>June 2026 - Java</td><td>97096 98758</td><td><span class="badge green">Paid</span></td><td><span class="badge blue">Confirmed</span></td><td>Jun 17, 2026</td></tr>
+              <tr><td>shobana v</td><td>STU9</td><td>Python Fullstack</td><td>Python full stack2</td><td>96265 54049</td><td><span class="badge red">Pending</span></td><td><span class="badge blue">Confirmed</span></td><td>Jun 17, 2026</td></tr>
+              <tr><td>shobs v</td><td>STU8</td><td>AWS</td><td>AWS June2 Batch</td><td>98756 47859</td><td><span class="badge red">Pending</span></td><td><span class="badge blue">Confirmed</span></td><td>Jun 16, 2026</td></tr>
+              <tr><td>karthiga v</td><td>STU7</td><td>AWS</td><td>AWS June2 Batch</td><td>98765 43201</td><td><span class="badge red">Pending</span></td><td><span class="badge blue">Confirmed</span></td><td>Jun 16, 2026</td></tr>
+              <tr><td>Subashini N</td><td>STU4</td><td>Python Fullstack</td><td>June 2026</td><td>—</td><td><span class="badge orange">Partial</span></td><td><span class="badge blue">Confirmed</span></td><td>Jun 9, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Search and Filter -->
+      <div class="stutab-pane" data-stutab="search" style="display:none;">
+        <div class="toolbar">
+          <input placeholder="Search name">
+          <input placeholder="Search ID">
+          <input placeholder="Phone">
+          <select><option>All Course</option></select>
+          <select><option>All Batch</option></select>
+          <select><option>All Status</option></select>
+          <select><option>Payment</option></select>
+        </div>
+        <div class="btn-line"><button class="btn btn-outline">Reset</button><button class="btn btn-navy">Filter</button></div>
+        <div class="card">
+          <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">Showing 8 results matching your filters</p>
+          <table>
+            <thead><tr><th>Student</th><th>ID</th><th>Course</th><th>Status</th><th>Fee</th><th>Joined</th></tr></thead>
+            <tbody>
+              <tr><td>karthiga v</td><td>STU7</td><td>AWS</td><td><span class="badge blue">Confirmed</span></td><td><span class="badge red">Pending</span></td><td>Jun 16, 2026</td></tr>
+              <tr><td>shobs v</td><td>STU8</td><td>AWS</td><td><span class="badge blue">Confirmed</span></td><td><span class="badge red">Pending</span></td><td>Jun 16, 2026</td></tr>
+              <tr><td>Saranya R</td><td>STU6</td><td>Java</td><td><span class="badge blue">Confirmed</span></td><td><span class="badge red">Pending</span></td><td>Jun 13, 2026</td></tr>
+              <tr><td>Subashini N</td><td>STU4</td><td>Python Fullstack</td><td><span class="badge blue">Confirmed</span></td><td><span class="badge orange">Partial</span></td><td>Jun 9, 2026</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Student Dashboard -->
+      <div class="stutab-pane" data-stutab="sdash" style="display:none;">
+        <div class="card">
+          <h3>Monthly Attendance Chart</h3>
+          <div style="display:flex;align-items:flex-end;gap:18px;height:160px;padding:10px 6px;border-bottom:1px solid var(--line);">
+            <div style="width:28px;height:90%;background:var(--green);border-radius:4px 4px 0 0;" title="Present"></div>
+            <div style="width:28px;height:55%;background:var(--red);border-radius:4px 4px 0 0;" title="Absent"></div>
+            <div style="width:28px;height:25%;background:var(--gold);border-radius:4px 4px 0 0;" title="Late"></div>
+          </div>
+          <div style="display:flex;gap:18px;margin-top:10px;font-size:12px;color:var(--muted);">
+            <span>🟢 Present</span><span>🔴 Absent</span><span>🟡 Late</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:18px;">
+          <h3>Student Performance Report</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Batch</th><th>Total Days</th><th>Present</th><th>Absent</th><th>Attendance %</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Subashini N</td><td>Python Fullstack</td><td>June 2026</td><td>16</td><td>14</td><td>1</td><td>93.8%</td><td><span class="badge green">Good</span></td></tr>
+              <tr><td>Priya Sharma</td><td>Python Fullstack</td><td>June 2026</td><td>16</td><td>7</td><td>9</td><td>43.8%</td><td><span class="badge red">Critical</span></td></tr>
+              <tr><td>karthiga v</td><td>AWS</td><td>AWS June2</td><td>7</td><td>4</td><td>3</td><td>57.1%</td><td><span class="badge red">Critical</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Batches -->
+      <div class="stutab-pane" data-stutab="batches" style="display:none;">
+        <div class="card">
+          <h3>Active Batches</h3>
+          <table>
+            <thead><tr><th>Batch</th><th>Course</th><th>Trainer</th><th>Students</th><th>Start Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Python Fullstack - June 2026</td><td>Python Fullstack</td><td>Senthil</td><td>16</td><td>Jun 1, 2026</td><td><span class="badge green">Ongoing</span></td></tr>
+              <tr><td>AWS June2 Batch</td><td>AWS</td><td>Swetha G</td><td>7</td><td>Jun 10, 2026</td><td><span class="badge green">Ongoing</span></td></tr>
+              <tr><td>Java - June 2026</td><td>Java</td><td>Akash</td><td>9</td><td>Jun 5, 2026</td><td><span class="badge green">Ongoing</span></td></tr>
+              <tr><td>Digital Marketing - March 2026</td><td>Digital Marketing</td><td>Manjula M</td><td>11</td><td>Mar 3, 2026</td><td><span class="badge gray">Completed</span></td></tr>
+              <tr><td>Python Fullstack - August 2027</td><td>Python Fullstack</td><td>Senthil</td><td>0</td><td>Aug 1, 2027</td><td><span class="badge orange">Upcoming</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Attendance History -->
+      <div class="stutab-pane" data-stutab="atth" style="display:none;">
+        <div class="toolbar">
+          <input placeholder="Search by Name or ID">
+          <input placeholder="From Date dd-mm-yyyy">
+          <input placeholder="To Date dd-mm-yyyy">
+          <select><option>All Status</option></select>
+          <select><option>All Batches</option></select>
+          <select><option>All Courses</option></select>
+          <button class="btn btn-outline">Reset</button>
+        </div>
+        <div class="btn-line"><select><option>Select format</option></select><button class="btn btn-gold">Download</button></div>
+        <div class="card">
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>ID</th><th>Course</th><th>Batch</th><th>Status</th><th>Marked By</th></tr></thead>
+            <tbody>
+              <tr><td>Jun 28, 2026</td><td>shobs v</td><td>STU8</td><td>AWS</td><td>AWS June2 Batch</td><td><span class="badge orange">Late</span></td><td>Swetha</td></tr>
+              <tr><td>Jun 28, 2026</td><td>Subashini N</td><td>STU4</td><td>Python Fullstack</td><td>June 2026</td><td><span class="badge red">Absent</span></td><td>Senthil</td></tr>
+              <tr><td>Jun 28, 2026</td><td>Priya Sharma</td><td>STU5</td><td>Python Fullstack</td><td>June 2026</td><td><span class="badge green">Present</span></td><td>Senthil</td></tr>
+              <tr><td>Jun 28, 2026</td><td>karthiga v</td><td>STU7</td><td>AWS</td><td>AWS June2 Batch</td><td><span class="badge green">Present</span></td><td>Swetha</td></tr>
+              <tr><td>Jun 26, 2026</td><td>Caleb Joseph</td><td>STU10</td><td>Java</td><td>June 2026</td><td><span class="badge green">Present</span></td><td>Akash</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Absence Tracker -->
+      <div class="stutab-pane" data-stutab="absent" style="display:none;">
+        <div class="card">
+          <h3>Absence Tracker</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Consecutive Absences</th><th>Total Absences (Month)</th><th>Last Seen</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Priya Sharma</td><td>Python Fullstack</td><td>0</td><td>9</td><td>Jun 26, 2026</td><td><button class="btn btn-outline">Notify Guardian</button></td></tr>
+              <tr><td>karthiga v</td><td>AWS</td><td>0</td><td>3</td><td>Jun 27, 2026</td><td><button class="btn btn-outline">Notify Guardian</button></td></tr>
+              <tr><td>Subashini N</td><td>Python Fullstack</td><td>1</td><td>1</td><td>Jun 28, 2026</td><td><button class="btn btn-outline">Notify Guardian</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Low Attendance Report -->
+      <div class="stutab-pane" data-stutab="low" style="display:none;">
+        <div class="toolbar">
+          <input placeholder="Student Name">
+          <select><option>Courses</option></select>
+          <select><option>Batches</option></select>
+          <input placeholder="Attendance %">
+          <button class="btn btn-outline">Clear</button>
+          <button class="btn btn-navy">Search All</button>
+        </div>
+        <div class="grid grid-3" style="margin-bottom:18px;">
+          <div class="card stat-card"><div class="label">Critical Alerts (Below 60%)</div><div class="value" style="color:var(--red);">2</div></div>
+          <div class="card stat-card"><div class="label">Warning Alerts (60–75%)</div><div class="value" style="color:var(--orange);">2</div></div>
+          <div class="card stat-card"><div class="label">Total Students Flagged</div><div class="value">4</div></div>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+            <h3 style="margin:0;color:var(--red);">⚠ Critical Alerts (2) — Below 60%</h3>
+            <div class="btn-line" style="margin:0;"><button class="btn btn-outline">Send SMS</button><button class="btn btn-outline">Send Email</button><button class="btn btn-navy">Export</button></div>
+          </div>
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Batch</th><th>Attendance</th><th>Consecutive Absences</th><th>Total Absences</th></tr></thead>
+            <tbody>
+              <tr><td>Priya Sharma (STU5)</td><td>Python Fullstack</td><td>June 2026</td><td style="color:var(--red);font-weight:700;">43.8%</td><td>0</td><td>9</td></tr>
+              <tr><td>karthiga v (STU7)</td><td>AWS</td><td>AWS June2 Batch</td><td style="color:var(--red);font-weight:700;">57.1%</td><td>0</td><td>3</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ ATTENDANCE VIEW ============ -->
+    <div class="view" id="view-attendance">
+      <div class="tabs">
+        <div class="tab active" data-atttab="manage" onclick="switchTab(this,'atttab')">Manage Attendance</div>
+        <div class="tab" data-atttab="history" onclick="switchTab(this,'atttab')">Track History</div>
+        <div class="tab" data-atttab="absence" onclick="switchTab(this,'atttab')">Absence Reports</div>
+      </div>
+
+      <div class="atttab-pane" data-atttab="manage">
+        <div class="card">
+          <h3>Mark Attendance</h3>
+          <div class="formgrid">
+            <div class="field"><label>Batch</label><select><option>AWS June2 Batch</option><option>Python Fullstack - June 2026</option><option>Java - June 2026</option></select></div>
+            <div class="field"><label>Date</label><input placeholder="dd-mm-yyyy" value="30-06-2026"></div>
+          </div>
+          <table style="margin-top:16px;">
+            <thead><tr><th>Student</th><th>ID</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>shobs v</td><td>STU8</td><td>
+                <select><option>Present</option><option>Absent</option><option>Late</option></select>
+              </td></tr>
+              <tr><td>karthiga v</td><td>STU7</td><td>
+                <select><option>Present</option><option>Absent</option><option>Late</option></select>
+              </td></tr>
+            </tbody>
+          </table>
+          <div class="btn-line" style="margin-top:18px;"><button class="btn btn-navy">Save Attendance</button></div>
+        </div>
+      </div>
+
+      <div class="atttab-pane" data-atttab="history" style="display:none;">
+        <div class="card">
+          <h3>Attendance History</h3>
+          <table>
+            <thead><tr><th>Date</th><th>Student</th><th>Course</th><th>Batch</th><th>Status</th><th>Marked By</th></tr></thead>
+            <tbody>
+              <tr><td>Jun 28, 2026</td><td>shobs v</td><td>AWS</td><td>AWS June2 Batch</td><td><span class="badge orange">Late</span></td><td>Swetha</td></tr>
+              <tr><td>Jun 28, 2026</td><td>Subashini N</td><td>Python Fullstack</td><td>June 2026</td><td><span class="badge red">Absent</span></td><td>Senthil</td></tr>
+              <tr><td>Jun 26, 2026</td><td>Caleb Joseph</td><td>Java</td><td>June 2026</td><td><span class="badge green">Present</span></td><td>Akash</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="atttab-pane" data-atttab="absence" style="display:none;">
+        <div class="card">
+          <h3>Absence Reports</h3>
+          <table>
+            <thead><tr><th>Student</th><th>Course</th><th>Total Absences</th><th>Attendance %</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Priya Sharma</td><td>Python Fullstack</td><td>9</td><td>43.8%</td><td><span class="badge red">Critical</span></td></tr>
+              <tr><td>karthiga v</td><td>AWS</td><td>3</td><td>57.1%</td><td><span class="badge red">Critical</span></td></tr>
+              <tr><td>Subashini N</td><td>Python Fullstack</td><td>1</td><td>93.8%</td><td><span class="badge green">Good</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ============ RIGHT SIDE NAVBAR ============ -->
+  <div class="sidenav">
+    <div class="sidenav-logo">
+      <div class="mark">CSC</div>
+      <div><b>CSC CRM</b><span>Annanagar</span></div>
+    </div>
+
+    <div class="nav-item active" data-view="dashboard" onclick="goView('dashboard',this)">
+      <span class="ic">🏠</span> Dashboard
+    </div>
+
+    <div class="nav-section-label">Operations</div>
+    <div class="nav-item" data-view="leads" onclick="goView('leads',this)">
+      <span class="ic">📋</span> Leads
+    </div>
+    <div class="nav-item" data-view="staff" onclick="goView('staff',this)">
+      <span class="ic">🧑‍💼</span> Staff
+    </div>
+    <div class="nav-item" onclick="toggleSubmenu(this)">
+      <span class="ic">🎓</span> Student <span style="margin-left:auto;font-size:10px;">▾</span>
+    </div>
+    <div class="submenu" id="studentSubmenu">
+      <div class="nav-subitem" onclick="goStudentTab('home')">Home Page</div>
+      <div class="nav-subitem" onclick="goStudentTab('register')">Register Student</div>
+      <div class="nav-subitem" onclick="goStudentTab('fees')">Fees Management</div>
+      <div class="nav-subitem" onclick="goStudentTab('list')">Student List</div>
+      <div class="nav-subitem" onclick="goStudentTab('search')">Search and Filter</div>
+      <div class="nav-subitem" onclick="goStudentTab('sdash')">Dashboard</div>
+      <div class="nav-subitem" onclick="goStudentTab('batches')">Batches</div>
+      <div class="nav-subitem" onclick="goStudentTab('atth')">Attendance History</div>
+      <div class="nav-subitem" onclick="goStudentTab('absent')">Absence Tracker</div>
+      <div class="nav-subitem" onclick="goStudentTab('low')">Low Attendance Report</div>
+    </div>
+    <div class="nav-item" data-view="attendance" onclick="goView('attendance',this)">
+      <span class="ic">🗓️</span> Attendance
+    </div>
+
+    <div class="nav-section-label" id="staffNavLabel" style="display:none;">Staff Tools</div>
+    <div class="nav-item" id="staffDashNavItem" style="display:none;" onclick="goView('dashboard',this)">
+      <span class="ic">⭐</span> Staff Dashboard
+    </div>
+
+    <div class="sidenav-spacer"></div>
+    <div class="logout-item" onclick="handleLogout()">⏻ Logout</div>
+  </div>
+
+</div>
+</div>
+
+<script>
+function detectRole(empId){
+  const id = (empId||"").trim().toUpperCase();
+  if(id.startsWith("FND")) return {role:"Founder", tier:"admin"};
+  if(id.startsWith("ADM")) return {role:"Administrator", tier:"admin"};
+  if(id.startsWith("MGR")) return {role:"Manager", tier:"admin"};
+  if(id.startsWith("HR")) return {role:"HR", tier:"staff"};
+  if(id.startsWith("REP")) return {role:"Reporting Person", tier:"staff"};
+  if(id.startsWith("STF")) return {role:"Staff / Trainer", tier:"staff"};
+  return {role:"Staff (Default)", tier:"staff"};
+}
+
+function handleLogin(e){
+  e.preventDefault();
+  const name = document.getElementById('loginName').value.trim();
+  const empId = document.getElementById('loginEmpId').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  if(!name || !empId || !pass){
+    document.getElementById('loginError').style.display='block';
+    return false;
+  }
+  document.getElementById('loginError').style.display='none';
+
+  const detected = detectRole(empId);
+  document.getElementById('chipName').textContent = name;
+  document.getElementById('chipRole').textContent = detected.role + " · " + empId.toUpperCase();
+  document.getElementById('chipAvatar').textContent = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+
+  document.getElementById('roleHeadline').textContent = "Welcome, " + name;
+  document.getElementById('roleSub').textContent = "Employee ID " + empId.toUpperCase() + " matched to role: " + detected.role + ". Access level: " + (detected.tier==='admin' ? 'Full CRM Access' : 'Staff Module Access') + ".";
+  document.getElementById('rolePill').textContent = detected.role;
+
+  if(detected.tier === 'staff'){
+    document.getElementById('staffDashboardSection').style.display='block';
+    document.getElementById('staffNavLabel').style.display='block';
+    document.getElementById('staffDashNavItem').style.display='flex';
+  } else {
+    document.getElementById('staffDashboardSection').style.display='none';
+    document.getElementById('staffNavLabel').style.display='none';
+    document.getElementById('staffDashNavItem').style.display='none';
+  }
+
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('app').style.display='block';
+  return false;
+}
+
+function handleLogout(){
+  document.getElementById('app').style.display='none';
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('loginForm').reset();
+}
+
+const titles = {
+  dashboard:["CSC CRM Annanagar","Dashboard"],
+  leads:["Leads","Capture · Pipeline · Calls · Follow-ups · Reports"],
+  staff:["Staff Management","Staff directory & profiles"],
+  student:["Student","Admissions, fees, attendance & analytics"],
+  attendance:["Attendance","Manage attendance · history · absence reports"]
+};
+
+function goView(name, el){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+name).classList.add('active');
+  document.querySelectorAll('.sidenav > .nav-item').forEach(n=>n.classList.remove('active'));
+  if(el) el.classList.add('active');
+  document.getElementById('pageTitle').textContent = titles[name][0];
+  document.getElementById('pageCrumb').textContent = titles[name][1];
+  document.getElementById('studentSubmenu').classList.remove('open');
+}
+
+function toggleSubmenu(el){
+  const sub = document.getElementById('studentSubmenu');
+  sub.classList.toggle('open');
+}
+
+function goStudentTab(tab){
+  goView('student', document.querySelector('.nav-item[data-view="student"]') || null);
+  document.querySelectorAll('.sidenav > .nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('studentSubmenu').classList.add('open');
+  document.querySelectorAll('#studentSubmenu .nav-subitem').forEach(s=>s.classList.remove('active'));
+  event.target.classList.add('active');
+
+  document.querySelectorAll('#view-student .tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#view-student .stutab-pane').forEach(p=>p.style.display='none');
+  const tabBtn = document.querySelector('#view-student .tab[data-stutab="'+tab+'"]');
+  if(tabBtn) tabBtn.classList.add('active');
+  const pane = document.querySelector('#view-student .stutab-pane[data-stutab="'+tab+'"]');
+  if(pane) pane.style.display='block';
+}
+
+function switchTab(el, group){
+  const parentView = el.closest('.view');
+  parentView.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const key = el.getAttribute('data-'+group);
+  parentView.querySelectorAll('.'+group+'-pane').forEach(p=>p.style.display='none');
+  const target = parentView.querySelector('.'+group+'-pane[data-'+group+'="'+key+'"]');
+  if(target) target.style.display='block';
+}
+
+function openProfile(name, id, role){
+  document.getElementById('profName').textContent = name;
+  document.getElementById('profMeta').textContent = id + " · " + role;
+  document.getElementById('profPhoto').textContent = name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  document.getElementById('staffProfileCard').scrollIntoView({behavior:'smooth', block:'center'});
+}
+</script>
+</body>
+</html>
